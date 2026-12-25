@@ -279,6 +279,13 @@ add_stream_video_obj = [
     "{3d}",
     "{hdrtype}",
 ]
+# Piers adds the separate Dolby Vision profile/detail column.
+add_stream_video_22 = """
+INSERT INTO     streamdetails(idFile, iStreamType, strVideoCodec, fVideoAspect, iVideoWidth,
+                iVideoHeight, iVideoDuration, strStereoMode, strHdrType, strHdrDetail)
+VALUES          (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+"""
+add_stream_video_obj_22 = add_stream_video_obj + ["{hdrdetail}"]
 # strHdrType is new to Kodi 20
 add_stream_video_19 = """
 INSERT INTO     streamdetails(idFile, iStreamType, strVideoCodec, fVideoAspect, iVideoWidth,

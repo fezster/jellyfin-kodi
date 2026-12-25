@@ -1,5 +1,6 @@
-version: '2.2.0.1'
+version: '2.2.0.2'
 changelog: |-
+  Local Dolby Vision profile detail support for Kodi 22 (explicit Jellyfin metadata only).
   Local HDR10+ support for Kodi 22 or newer; earlier Kodi keeps HDR10 fallback.
   New features and improvements
   -----------------------------

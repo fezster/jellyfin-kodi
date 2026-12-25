@@ -15,6 +15,20 @@ LOG = LazyLogger(__name__)
 ##################################################################################################
 
 
+def dolby_vision_detail(track):
+    """Return Kodi's native profile detail from explicit server metadata.
+
+    An enhancement-layer presence flag alone cannot distinguish FEL from MEL.
+    """
+    profile = track.get("DvProfile")
+    if type(profile) is not int or not 1 <= profile <= 10:
+        return ""
+    compatibility = track.get("DvBlSignalCompatibilityId")
+    if profile == 8 and type(compatibility) is int and 0 <= compatibility <= 15:
+        return "{}.{}".format(profile, compatibility)
+    return str(profile)
+
+
 class API(object):
     def __init__(self, item, server=None):
         """Get item information in special cases.
@@ -98,6 +112,9 @@ class API(object):
             track.update(
                 {
                     "hdrtype": track.get("hdrtype", "").lower(),
+                    "hdrdetail": (dolby_vision_detail(track)
+                                  if track.get("hdrtype") == "dolbyvision"
+                                  else ""),
                     "codec": track.get("Codec", "").lower(),
                     "profile": track.get("Profile", "").lower(),
                     "height": track.get("Height"),

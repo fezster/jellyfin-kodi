@@ -253,11 +253,22 @@ class Kodi(object):
         self.cursor.execute(QU.delete_streams, (file_id,))
 
         if streams:
+            version = kodi_version()
+            # Feature-detect the actual column for early Piers prereleases.
+            has_hdr_detail = version >= 22 and any(
+                column[1].lower() == "strhdrdetail"
+                for column in self.cursor.execute("PRAGMA table_info(streamdetails)")
+            )
             for track in streams["video"]:
 
                 track["FileId"] = file_id
                 track["Runtime"] = runtime
-                if kodi_version() < 20:
+                if has_hdr_detail:
+                    track.setdefault("hdrdetail", "")
+                    self.cursor.execute(
+                        QU.add_stream_video_22, tuple(values(track, QU.add_stream_video_obj_22))
+                    )
+                elif version < 20:
                     self.add_stream_video(*values(track, QU.add_stream_video_obj_19))
                 else:
                     self.add_stream_video(*values(track, QU.add_stream_video_obj))
