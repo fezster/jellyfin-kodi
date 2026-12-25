@@ -1,5 +1,6 @@
-version: '2.2.0'
+version: '2.2.0.1'
 changelog: |-
+  Local HDR10+ support for Kodi 22 or newer; earlier Kodi keeps HDR10 fallback.
   New features and improvements
   -----------------------------
   + Make UpNext integration optional (#1178) @Rijul-A, @oddstr13

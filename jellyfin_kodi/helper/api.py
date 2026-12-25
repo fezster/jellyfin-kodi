@@ -6,7 +6,7 @@ import xbmcvfs
 
 ##################################################################################################
 
-from . import settings, LazyLogger
+from . import settings, LazyLogger, kodi_version
 
 ##################################################################################################
 
@@ -87,7 +87,10 @@ class API(object):
 
             if "DvProfile" in track:
                 track["hdrtype"] = "dolbyvision"
-            elif track.get("VideoRangeType", "") in ["HDR10", "HDR10Plus"]:
+            elif track.get("VideoRangeType") == "HDR10Plus":
+                # Piers introduces the distinct HDR10+ stream-detail type.
+                track["hdrtype"] = "hdr10plus" if kodi_version() >= 22 else "hdr10"
+            elif track.get("VideoRangeType") == "HDR10":
                 track["hdrtype"] = "hdr10"
             elif "HLG" in track.get("VideoRangeType", ""):
                 track["hdrtype"] = "hlg"
